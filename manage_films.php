@@ -10,7 +10,7 @@ if (!isset($_SESSION['user_id']) || strtolower($_SESSION['role'] ?? '') !== 'adm
 $msg = $_GET['msg'] ?? '';
 $error_msg = '';
 
-if (isset($_GET['delete_films'])) {
+if (isset($_GET['delete_film'])) {
     $film_id = (int)$_GET['delete_film'];
     try {
         mysqli_query($conn, "DELETE FROM CartItems WHERE filmId = $film_id");
@@ -56,7 +56,7 @@ $genres = mysqli_query($conn, "SELECT * FROM Genre ORDER BY name ASC");
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Films - CineRent</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/manage_films.css">
 </head>
 <body>
     <header>
@@ -147,7 +147,7 @@ $genres = mysqli_query($conn, "SELECT * FROM Genre ORDER BY name ASC");
                                 <td>
                                     <div style="display: flex; gap: 8px; align-items: center;">
                                         <a href="film_form.php?id=<?= $f['id'] ?>" class="btn-update" style="text-decoration: none;">Edit</a>
-                                        <a href="mange_films.php?delete_film=<?= $f['id'] ?>" class="btn-remove" onclick="return confirm('Delete this film?')">Delete</a>
+                                        <a href="manage_films.php?delete_film=<?= $f['id'] ?>" class="btn-remove" onclick="return confirm('Delete this film?')">Delete</a>
                                     </div>
                                 </td>
                             </tr>

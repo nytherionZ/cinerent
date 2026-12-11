@@ -36,7 +36,7 @@ $rentals = mysqli_query($conn, "SELECT * FROM Rentals WHERE userId = $user_id OR
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Rentals - CineRent</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/my_rentals.css">
 </head>
 <body>
     <header>

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 20, 2026 at 02:16 PM
+-- Generation Time: Dec 11, 2026 at 03:19 PM
 -- Server version: 10.11.16-MariaDB
 -- PHP Version: 8.4.27
 
@@ -33,14 +33,6 @@ CREATE TABLE `cartitems` (
   `addedDate` date DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `cartitems`
---
-
-INSERT INTO `cartitems` (`filmId`, `userId`, `addedDate`) VALUES
-(4, 3, '2026-11-18'),
-(6, 4, '2026-11-18');
-
 -- --------------------------------------------------------
 
 --
@@ -55,26 +47,33 @@ CREATE TABLE `films` (
   `director` varchar(50) DEFAULT NULL,
   `releaseYear` int(10) DEFAULT NULL,
   `stock` int(10) DEFAULT NULL,
-  `poster` varchar(255) DEFAULT NULL
+  `poster` varchar(255) DEFAULT NULL,
+  `imageurl` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `films`
 --
 
-INSERT INTO `films` (`id`, `genreId`, `title`, `description`, `director`, `releaseYear`, `stock`, `poster`) VALUES
-(1, 4, 'Inception', 'A thief who steals secrets through dreams is given a chance to plant an idea in a target\'s mind.', 'Christopher Nolan', 2010, 5, NULL),
-(2, 1, 'The Dark Knight', 'Batman faces the Joker, a criminal mastermind who pushes Gotham City into chaos.', 'Christopher Nolan', 2008, 4, NULL),
-(3, 2, 'Parasite', 'A poor family schemes to become employed by a wealthy household, with unexpected consequences.', 'Bong Joon-ho', 2019, 3, NULL),
-(4, 5, 'Get Out', 'A young man visits his girlfriend\'s family estate and uncovers a disturbing secret.', 'Jordan Peele', 2017, 3, NULL),
-(5, 8, 'Spirited Away', 'A girl wanders into a world of spirits and must work in a bathhouse to save her parents.', 'Hayao Miyazaki', 2001, 6, NULL),
-(6, 3, 'Superbad', 'Two high school friends try to enjoy one last wild night before graduation.', 'Greg Mottola', 2007, 2, NULL),
-(7, 6, 'The Notebook', 'A young couple falls in love in the 1940s, told through an elderly man reading from a notebook.', 'Nick Cassavetes', 2004, 4, NULL),
-(8, 4, 'Interstellar', 'A team of explorers travels through a wormhole in search of a new home for humanity.', 'Christopher Nolan', 2014, 5, NULL),
-(10, 1, 'Mad Max: Fury Road', 'In a desert wasteland, a drifter and a rebel soldier flee a tyrant across the desert.', 'George Miller', 2015, 0, NULL),
-(11, 7, 'Se7en', 'Two detectives hunt a serial killer who bases his crimes on the seven deadly sins.', 'David Fincher', 1995, 1, NULL),
-(13, 8, 'Toy Story', 'A cowboy doll named Woody is profoundly threatened and jealous when a flashy new spaceman action figure, Buzz Lightyear, supplants him as the top toy in a boy\'s bedroom. When circumstances separate them from their owner, the two rivals must put aside their differences and work together to find their', 'John Lasseter', 1995, 3, 'assets/1795137640_Toy Story.jpg'),
-(14, 7, 'Silent of the Lamps', 'A young FBI cadet must confide in an incarcerated and manipulative cannibal killer, Dr. Hannibal Lecter, to receive his help on catching another serial killer who skins his victims.', 'Jonathan Demme', 1991, 4, 'assets/1795142704_Silent of the Lambs.jpg');
+INSERT INTO `films` (`id`, `genreId`, `title`, `description`, `director`, `releaseYear`, `stock`, `poster`, `imageurl`) VALUES
+(17, 1, 'The Avenger', 'After Matt Hollis wife is attacked and his daughter is kidnapped, he recruits his ex-special forces buddy in a violent rescue mission.\r\n\r\n', 'Simon Philips', 2024, 5, 'assets/1795836377_avenger.jpeg', NULL),
+(18, 1, 'The Dark Knight', 'When a menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman, James Gordon and Harvey Dent must work together to put an end to the madness.\r\n\r\n', ' Christopher Nolan', 2008, 6, 'assets/1795836617_dark night.jpeg', NULL),
+(19, 5, 'Get Out', 'A young African-American visits his white girlfriend\'s parents for the weekend, where his simmering uneasiness about their reception of him eventually reaches a boiling point.', 'Jordan Peele', 2017, 5, 'assets/1795836712_get out.jpeg', NULL),
+(20, 3, 'The Grand Budapest Hotel', 'The owner of an aging high-class hotel regales a writer with tales of serving as a lobby boy under an exceptional concierge in the hotel\'s glory years.', ' Wes Anderson', 2014, 5, 'assets/1795836831_grand budapest.jpeg', NULL),
+(21, 5, 'Hereditary', 'A grieving family is haunted by tragic and disturbing occurrences.', 'Ari Aster', 2018, 8, 'assets/1795836909_hereditary.jpeg', NULL),
+(22, 7, 'Inception', '\r\nChristopher Nolan', ' Christopher Nolan', 2010, 0, 'assets/1795837277_inception.jpeg', NULL),
+(23, 4, 'Interstellar', 'In a dystopian future where Earth has become near-uninhabitable, a team of astronauts embark on a mission to find a new home for humanity.', ' Christopher Nolan', 2014, 8, 'assets/1795841659_interstelar.jpeg', NULL),
+(24, 1, 'Mad Max: Fury Road', 'In a post-apocalyptic wasteland, a woman rebels against a tyrannical ruler in search for her homeland with the aid of a group of female prisoners, a psychotic worshipper and a drifter ', ' George Miller', 2015, 4, 'assets/1795841777_mad max.jpeg', NULL),
+(25, 6, 'The Notebook', 'An elderly man reads to a woman with dementia the story of two young lovers whose romance is threatened by the difference in their respective social classes.', 'Nick Cassavetes', 2004, 4, 'assets/1795841817_notebook.jpeg', NULL),
+(26, 2, 'Parasite', 'Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan', ' Bong Joon Ho', 2019, 1, 'assets/1795841863_prasite.jpeg', NULL),
+(27, 3, 'Pulp Fiction', 'The lives of two mob hitmen, a boxer, a gangster and his wife, and a pair of diner bandits intertwine in four tales of violence and redemption.\r\n\r\n', 'Quentin Tarantino', 1994, 7, 'assets/1795841913_pulp fiction.jpeg', NULL),
+(28, 2, 'Seven', 'Two detectives try to track down a serial killer who chooses his victims based on the Seven Deadly Sins.\r\n\r\n', 'David Fincher', 1995, 5, 'assets/1795841994_seven.jpeg', NULL),
+(29, 2, 'The Shawshank Redemption', 'After a banker is sentenced to life in Shawshank Prison, he forms an unlikely friendship with a seasoned inmate and clings to hope amid cruelty and corruption.', 'Frank Darabont', 1994, 3, 'assets/1795842043_shawshank.jpeg', NULL),
+(30, 5, 'The Silence of the Lambs', 'A young FBI cadet is aided by a manipulative cannibal killer in her pursuit of a madman who skins his victims.', 'Jonathan Demme', 1991, 9, 'assets/1795842114_silence.jpeg', NULL),
+(31, 8, 'Spirited Away', 'During her family\'s move to the suburbs, a sullen 10-year-old girl wanders into a world ruled by gods, witches and spirits, and where humans are changed into beasts.\r\n\r\n', 'Hayao Miyazaki', 2001, 6, 'assets/1795842172_spirited away.jpeg', NULL),
+(32, 3, 'Superbad', 'Two co-dependent high school seniors are forced to deal with separation anxiety after their plan to stage a booze-soaked party goes awry.\r\n\r\n', 'Greg Mottola', 2007, 4, 'assets/1795842210_superbad.jpeg', NULL),
+(33, 2, 'Forrest Gump', 'The history of the United States from the 1950s to the \'70s unfolds from the perspective of an Alabama man with an IQ of 75, who yearns to be reunited with his childhood sweetheart.', ' Robert Zemeckis', 1994, 6, 'assets/1795842321_tom hanks.jpeg', NULL),
+(34, 8, 'Toy Story', 'A cowboy doll is profoundly jealous when a new spaceman action figure supplants him as the top toy in a boy\'s bedroom. When circumstances separate them from their owner, the duo have to put aside their differences to return to him.', 'John Lasseter', 1995, 4, 'assets/1796982601_1795137640_Toy Story.jpg', NULL);
 
 -- --------------------------------------------------------
 
@@ -117,27 +116,9 @@ CREATE TABLE `rentaldetails` (
 --
 
 INSERT INTO `rentaldetails` (`rentalId`, `filmId`) VALUES
-(1, 1),
-(1, 2),
-(2, 6),
-(2, 10),
-(3, 3),
-(3, 8),
-(4, 4),
-(4, 5),
-(5, 4),
-(6, 8),
-(7, 10),
-(8, 1),
-(9, 3),
-(10, 3),
-(11, 3),
-(12, 8),
-(13, 4),
-(14, 13),
-(15, 13),
-(16, 13),
-(17, 11);
+(21, 20),
+(22, 20),
+(23, 21);
 
 -- --------------------------------------------------------
 
@@ -176,7 +157,13 @@ INSERT INTO `rentals` (`id`, `userId`, `borrowDate`, `dueDate`, `returnDate`, `s
 (14, 11, '2026-11-20', '2026-11-27', '2026-11-20', 'Returned', '2026-11-20 01:21:00'),
 (15, 11, '2026-11-20', '2026-11-27', '2026-11-20', 'Returned', '2026-11-20 01:22:49'),
 (16, 11, '2026-11-20', '2026-11-27', '2026-11-20', 'Returned', '2026-11-20 01:22:56'),
-(17, 12, '2026-11-20', '2026-11-27', '2026-11-20', 'Returned', '2026-11-20 02:37:11');
+(17, 12, '2026-11-20', '2026-11-27', '2026-11-20', 'Returned', '2026-11-20 02:37:11'),
+(18, 11, '2026-11-28', '2026-12-05', '2026-11-28', 'Returned', '2026-11-28 02:58:01'),
+(19, 11, '2026-12-11', '2026-12-18', NULL, 'Active', '2026-12-11 09:32:15'),
+(20, 11, '2026-12-11', '2026-12-18', NULL, 'Active', '2026-12-11 09:40:17'),
+(21, 11, '2026-12-11', '2026-12-18', NULL, 'Active', '2026-12-11 09:40:41'),
+(22, 11, '2026-12-11', '2026-12-18', NULL, 'Active', '2026-12-11 09:40:52'),
+(23, 12, '2026-12-11', '2026-12-18', '2026-12-11', 'Returned', '2026-12-11 09:44:39');
 
 -- --------------------------------------------------------
 
@@ -262,7 +249,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `films`
 --
 ALTER TABLE `films`
-  MODIFY `id` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
 
 --
 -- AUTO_INCREMENT for table `genre`
@@ -274,7 +261,7 @@ ALTER TABLE `genre`
 -- AUTO_INCREMENT for table `rentals`
 --
 ALTER TABLE `rentals`
-  MODIFY `id` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+  MODIFY `id` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT for table `users`

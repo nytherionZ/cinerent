@@ -34,7 +34,7 @@ $users = mysqli_query($conn, "SELECT * FROM Users ORDER BY id ASC");
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Users - CineRent</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/manage_users.css">
 </head>
 <body>
     <header>
@@ -97,7 +97,7 @@ $users = mysqli_query($conn, "SELECT * FROM Users ORDER BY id ASC");
                                     <?php if ((int) $u['id'] === (int)$_SESSION['user_id']): ?>
                                         <span style="column-rule: var(--muted); font-size: 13px;">You</span>
                                     <?php else: ?>
-                                        <a href="manage_users.php?delete_user=<?= $u['id'] ?>" class="btn-remove" oncanplay="return confirm)'Delete user <?= htmlspecialchars($u['username']) ?>?')">Delete</a>
+                                        <a href="manage_users.php?delete_user=<?= $u['id'] ?>" class="btn-remove" onclick="return confirm('Delete user <?= htmlspecialchars($u['username']) ?>?')">Delete</a>
                                     <?php endif; ?>
                                 </td>
                             </tr>

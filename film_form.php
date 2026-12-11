@@ -120,7 +120,7 @@ $genres = mysqli_query($conn, "SELECT * FROM Genre ORDER BY name ASC");
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $is_edit ? 'Edit Film' : 'Add New Film' ?> - CineRent</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/film_form.css">
 </head>
 <body>
     <header>

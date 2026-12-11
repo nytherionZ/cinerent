@@ -72,7 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <head>
     <meta charset="UTF-8">
     <title>Register CineRent</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/register.css">
 </head>
 <body>
     <header>

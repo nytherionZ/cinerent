@@ -87,15 +87,16 @@ if($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['delete_account'])) {
         $error_msg = "Incorrect password. Account deletion cancelled.";
     }
     else {
-        mysqli_query($conn, "DELETE FROM CartItems WHERE userId = $user_id");
-        if (mysqli_query($conn, "DELETE FROM Users WHERE id = $user_id")) {
+        try {
+            mysqli_query($conn, "DELETE FROM CartItems WHERE userId = $user_id");
+            mysqli_query($conn, "DELETE FROM Users WHERE id = $user_id");
             session_unset();
             session_destroy();
-            setcookie('remember_user', '', time() - 3600,"/");
+            setcookie('remember_user', '', time() - 3600, "/");
             header("Location: index.php");
             exit;
-        }
-        else {
+        } 
+        catch (mysqli_sql_exception $e) {
             $error_msg = "Cannot delete account because it still has rental records.";
         }
     }
@@ -108,7 +109,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['delete_account'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Profile - CineRent</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/profile.css">
 </head>
 <body>
     <header>

@@ -54,7 +54,7 @@ $poster = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Film Catalog - CineRent</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/catalog.css">
 </head>
 <body>
     <header>
@@ -129,7 +129,8 @@ $poster = [
                         <span class="genre-card"><?= htmlspecialchars($film['genre_name']) ?></span>
                         <h3 class="title-card"><?= htmlspecialchars($film['title']) ?></h3>
                         <span><?= htmlspecialchars($film['releaseYear']) ?> &bull; <?= htmlspecialchars($film['director'] ?? '-') ?></span>
-
+                        <p style="color: var(--muted); font-size: 13px; margin: 6px 0;"><?= htmlspecialchars(substr($film['description'], 0, 80)) ?>...</p>
+                        
                         <?php if ($film['stock'] == 0): ?>
                             <span class="stock-status" style="color: red;">&#10006; Out of Stock</span>
                         <?php elseif ($film['stock'] <= 3): ?>
