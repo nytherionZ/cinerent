@@ -971,72 +971,79 @@ hr.hr-foot {
     }
 }
 
-/* profile */
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 16px;
 }
 
 .stat-card {
-    background-color: #141414;
+    background: #141414;
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    padding: 24px 16px;
+    text-align: center;
 }
 
-.stat-label {
-    font-size: 13px;
-    color: var(--muted);
-    text-transform: uppercase;
-    font-weight: 600;
-}
-
-.stat-number {
+.stat-card h3 {
+    color: #e50914;
     font-size: 32px;
-    color: white;
+    margin-bottom: 6px;
+}
+
+.stat-card p {
+    color: #ccc;
+    font-size: 14px;
 }
 
 .admin-nav-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
 }
 
 .admin-nav-card {
+    display: block;
     background-color: #141414;
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 24px;
+    padding: 24px 18px;
+    text-align: center;
     text-decoration: none;
     color: white;
     transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .admin-nav-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-3px);
+    border-color: #e50914;
+    transform: translateY(-2px);
 }
 
 .admin-nav-card h4 {
     font-size: 18px;
     margin-bottom: 6px;
-    color: var(--accent);
 }
 
 .admin-nav-card p {
-    font-size: 14px;
     color: var(--muted);
+    font-size: 14px;
 }
 
-@media (max-width: 900px) {
-    .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    .admin-nav-grid {
-        grid-template-columns: 1fr;
-    }
+.admin-section input[type="text"],
+.admin-section input[type="number"],
+.admin-section select {
+    background-color: var(--input-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 11px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    color-scheme: dark;
+}
+
+.admin-section input[type="text"]:focus,
+.admin-section input[type="number"]:focus,
+.admin-section select:focus {
+    outline: none;
+    border-color: var(--accent);
 }

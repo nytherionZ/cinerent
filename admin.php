@@ -1,69 +1,17 @@
-<?php 
+<?php
 session_start();
 require 'koneksi.php';
 
-if (!isset($_SESSION['user_id']) || strtolower($_SESSION['role'] ?? '') !== 'admin') {
+if (isset($_SESSION['user']) || strtolower($_SESSION['role'] ?? '') !== 'admin') {
     header("Location: index.php");
     exit;
 }
 
-$msg = '';
-
-if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['add_film'])) {
-    $title = mysqli_real_escape_string($conn, $_POST['title']);
-    $genreId = (int)$_POST['genreId'];
-    $releaseYear = (int)$_POST['releaseYear'];
-    $stock = (int)$_POST['stock'];
-    $director = mysqli_real_escape_string($conn, $_POST['director']);
-    $description = mysqli_real_escape_string($conn, $_POST['description']);
-
-    $poster_path = '';
-    if (!empty($_FILES['poster']['name'])) {
-        $file_name = time() . '_' . basename($_FILES['poster']['name']);
-        $target = 'assets/' . $file_name;
-        if (move_uploaded_file($_FILES['poster']['tmp_name'], $target)) {
-            $poster_path = mysqli_real_escape_string($conn, $target);
-        }
-    }
-
-    $sql_add = "INSERT INTO Films (title, genreId, releaseYear, stock, director, description, poster) 
-                VALUES ('$title', $genreId, $releaseYear, $stock, '$director', '$description', '$poster_path')";
-
-    if (mysqli_query($conn, $sql_add)) {
-        $msg = "Film '$title' added successfully!";
-    }
-}
-
-if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['update_stock'])) {
-    $film_id = (int)$_POST['film_id'];
-    $new_stock = (int)$_POST['stock'];
-    mysqli_query($conn, "UPDATE Films SET stock = $new_stock WHERE id = $film_id");
-    $msg = "Stock updated!";
-}
-
-if (isset($_GET['delete_film'])) {
-    $film_id = (int)$_GET['delete_film'];
-    try {
-        mysqli_query ($conn, "DELETE FROM CartItems WHERE filmId = $film_id");
-        mysqli_query($conn, "DELETE FROM Films WHERE id = $film_id");
-        header("Location: admin.php");
-        exit;
-    }
-    catch (mysqli_sql_exception $e){
-        $msg = "Cannot delete this film because it is still referenced in rental history.";
-    }
-}
-
-$genres = mysqli_query($conn, "SELECT * FROM Genre ORDER BY name ASC");
-$films = mysqli_query($conn, "SELECT Films.*, Genre.name AS genre_name
-FROM Films
-JOIN Genre ON Films.genreId = Genre.id
-ORDER BY Films.id DESC");
-
-$all_rentals = mysqli_query($conn, "SELECT Rentals.*, Users.username
-FROM Rentals
-JOIN Users ON Rentals.userId = Users.id
-ORDER BY Rentals.id DESC");
+$total_films = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) AS total FROM Films"))['total'] ?? 0;
+$total_members = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) AS total FROM Users WHERE LOWER(role) = 'member'"))['total'] ?? 0;
+$total_rentals = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) AS total FROM Rentals"))['total'] ?? 0;
+$active_rentals = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) AS total FROM Rentals WHERE LOWER(status) = 'active'"))['total'] ?? 0;
+$total_genres = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) AS total FROM Genre"))['total'] ?? 0;
 ?>
 
 <!DOCTYPE html>
@@ -72,7 +20,8 @@ ORDER BY Rentals.id DESC");
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard - CineRent</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+    href="style.css">
 </head>
 <body>
     <header>
@@ -85,112 +34,79 @@ ORDER BY Rentals.id DESC");
             <nav>
                 <a href="index.php" class="nav-home">Home</a>
                 <a href="catalog.php" class="nav-film">Film Catalog</a>
-                <a href="admin.php" class="nav-film active" style="color: white; font-weight: bold;">Admin Dashboard</a>
+                <a href="admin.php" class="nav-film active">Dashboard</a>
             </nav>
         </div>
-
         <div class="kanan">
             <nav>
-                <span style="color: white; margin-right: 15px;">Admin: <?= htmlspecialchars($_SESSION['username']); ?></span>
+                <a href="profile.php" class="nav-film" style="color: white;">Admin: <?= htmlspecialchars($_SESSION['username']); ?></a>
                 <a href="logout.php" class="nav-register" style="background-color: #555;">Logout</a>
             </nav>
         </div>
     </header>
     <hr class="hr-nav">
-
+    
     <main class="admin-wrapper">
-        <h2>Admin Dashboard</h2>
+    <div style="margin-bottom: 24px;">
+        <h2 style="font-size: 28px; margin-bottom:6px;">
+            Welcome back, <span style="color: #e50914;"><?= htmlspecialchars($_SESSION['username']);?></span>
+        </h2>
+        <p style="color: var(--muted);">Here's an overview of the CineRent system.</p>
+    </div>
+        
+        <section class="stats-grid">
+            <div class="stat-card">
+                <h3><?= $total_films ?></h3>
+                <p>Total Films</p>
+            </div>
+            <div class="stat-card">
+                <h3><?= $total_members ?></h3>
+                <p>Members</p>
+            </div>
+            <div class="stat-card">
+                <h3><?= $total_rentals?></h3>
+                <p>Total Rentals</p>
+            </div>
+            <div class="stat-card">
+                <h3><?= $active_rentals ?></h3>
+                <p>Active Rentals</p>
+        </div>
+        <div class="stat-card">
+            <h3><?= $total_genres ?></h3>
+            <p>Genres</p>
+        </div>
+    </section>
+    
+    <div style="margin: 36px 0 16px;">
+        <span style="color: #e50914; font-size: 12px; font-weight: bold; letter-spacing: 1px;">MANAGEMENT</span>
+        <h3 style="font-size: 22px; margin-top: 4px;">Quick Access</h3>
+    </div>
+    
+    <section class="admin-nav-grid">
+        <a href="manage_films.php" class="admin-nav-card">
+            <h4>Manage Films</h4>
+            <p><?= $total_films ?> titles</p>
+        </a>
+        <a href="manage_genres.php" class="admin-nav-card">
+            <h4>Manage Genres</h4>
+            <p><?= $total_genres ?> categories</p>
+        </a>
+        <a href="manage_users.php" class="admin-nav-card">
+            <h4>Manage Users</h4>
+            <p><?= $total_members ?> members</p>
+        </a>
+        <a href="manage_rentals.php" class="admin-nav-card">
+            <h4>Manage Rentals</h4>
+            <p><?= $active_rentals ?> active</p>
+        </a>
+    </section>
+</main>
 
-        <?php if ($msg != ''): ?>
-            <div class="cart-alert"><?= htmlspecialchars($msg) ?></div>
-        <?php endif; ?>
-
-        <section class="admin-section">
-            <h3>Add New Film</h3>
-            <form action="admin.php" method="POST" enctype="multipart/form-data" class="admin-form">
-                <input type="text" name="title" placeholder="Film Title" required>
-                <select name="genreId" required>
-                    <option value="">-- Select Genre --</option>
-                    <?php while ($g = mysqli_fetch_assoc($genres)): ?>
-                        <option value="<?= $g['id'] ?>"><?= htmlspecialchars($g['name']) ?></option>
-                    <?php endwhile; ?>
-                </select>
-                <input type="number" name="releaseYear" placeholder="Year (e.g. 2024)" required>
-                <input type="number" name="stock" placeholder="Stock" min="0" required>
-                <input type="text" name="director" placeholder="Director (max 50 chars)" maxlength="50" required style="grid-column: 1 / 3;">
-                <input type="file" name="poster" accept="image/*" style="grid-column: 3 / -1;">
-                <textarea name="description" placeholder="Film description..." rows="2" required style="grid-column: 1 / -1; background: #1f1f1f; border: 1px solid var(--border); color: white; padding: 10px 12px; border-radius: 6px; font-family: inherit;"></textarea>
-                <button type="submit" name="add_film" class="btn-rent" style="grid-column: 1 / -1; justify-self: start;">+ Add Film</button>
-            </form>
-        </section>
-
-        <section class="admin-section">
-            <h3>Manage Films</h3>
-            <table class="admin-table">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Title</th>
-                        <th>Genre</th>
-                        <th>Year</th>
-                        <th>Stock</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php while ($f = mysqli_fetch_assoc($films)): ?>
-                        <tr>
-                            <td>#<?= $f['id'] ?></td>
-                            <td><?= htmlspecialchars($f['title']) ?></td>
-                            <td><?= htmlspecialchars($f['genre_name']) ?></td>
-                            <td><?= htmlspecialchars($f['releaseYear']) ?></td>
-                            <td>
-                                <form action="admin.php" method="POST" style="display: flex; gap: 6px; align-items: center;">
-                                    <input type="hidden" name="film_id" value="<?= $f['id'] ?>">
-                                    <input type="number" name="stock" value="<?= $f['stock'] ?>" min="0" class="stock-input">
-                                    <button type="submit" name="update_stock" class="btn-update">Save</button>
-                                </form>
-                            </td>
-                            <td>
-                                <a href="admin.php?delete_film=<?= $f['id'] ?>" class="btn-remove" onclick="return confirm('Delete this film?')">Delete</a>
-                            </td>
-                        </tr>
-                    <?php endwhile; ?>
-                </tbody>
-            </table>
-        </section>
-
-        <section class="admin-section">
-            <h3>All Member Rentals</h3>
-            <table class="admin-table">
-                <thead>
-                    <tr>
-                        <th>Rental ID</th>
-                        <th>Member</th>
-                        <th>Borrowed</th>
-                        <th>Due Date</th>
-                        <th>Returned</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php while ($r = mysqli_fetch_assoc($all_rentals)): ?>
-                        <tr>
-                            <td>#<?= $r['id'] ?></td>
-                            <td><?= htmlspecialchars($r['username']) ?></td>
-                            <td><?= htmlspecialchars($r['borrowDate']) ?></td>
-                            <td><?= htmlspecialchars($r['dueDate']) ?></td>
-                            <td><?= $r['returnDate'] ? htmlspecialchars($r['returnDate']) : '-' ?></td>
-                            <td>
-                                <span class="status-badge <?= ($r['status'] == 'Active') ? 'badge-active' : 'badge-returned' ?>">
-                                    <?= htmlspecialchars($r['status']) ?>
-                                </span>
-                            </td>
-                        </tr>
-                    <?php endwhile; ?>
-                </tbody>
-            </table>
-        </section>
-    </main>
+<footer style="margin-top: 60px; padding: 30px 40px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 14px;">
+        <p><strong>CineRent</strong> &bull; support@cinerent.com &bull; +62 21 1234-5678 &bull; Jakarta, Indonesia</p>
+        <p style="margin-top: 8px;">&copy; 2026 CineRent — All rights reserved.</p>
+</footer>
+    
 </body>
 </html>
+    
