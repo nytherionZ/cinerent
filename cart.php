@@ -59,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['checkout'])) {
         if (mysqli_query($conn, $insert_rental)) {
             $rental_id = mysqli_insert_id($conn);
             foreach ($items_to_rent as $f_id) {
-                mysqli_query($conn, "INSERT INTO RentalsDetails (rentalId, filmId) VALUES ($rental_id, $f_id)");
+                mysqli_query($conn, "INSERT INTO RentalDetails (rentalId, filmId) VALUES ($rental_id, $f_id)");
                 mysqli_query($conn, "UPDATE Films SET stock = stock - 1 WHERE id = $f_id AND stock > 0");
             }
             mysqli_query($conn, "DELETE FROM CartItems WHERE userId = $user_id");
