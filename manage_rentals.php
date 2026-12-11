@@ -80,7 +80,7 @@ $rentals = mysqli_query($conn, "SELECT Rentals.*, Users.username, Users.email
                                     <strong><?=  htmlspecialchars($r['username']) ?></strong><br>
                                     <span style="color: var(--muted); font-size: 12px;"><?= htmlspecialchars($r['email']) ?></span>
                                 </td>
-                                <td><?= !empty('film_titles') ? implode(', ', $film_titles): '-' ?></td>
+                                <td><?= !empty($film_titles) ? implode(', ', $film_titles) : '-' ?></td>
                                 <td><?= htmlspecialchars($r['borrowDate']) ?></td>
                                 <td><?= htmlspecialchars($r['dueDate']) ?></td>
                                 <td><?= $r['returnDate'] ? htmlspecialchars($r['returnDate']) : '-' ?></td>

@@ -113,7 +113,7 @@ $genres = mysqli_query($conn, "SELECT * FROM Genre ORDER BY name ASC");
             </form>
         </section>
 
-        <section>
+        <section class="admin-section">
             <table class="admin-table">
                 <thead>
                     <tr>

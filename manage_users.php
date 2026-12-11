@@ -12,7 +12,7 @@ $error_msg ='';
 
 if(isset($_GET['delete_user'])){
     $del_id = (int)$_GET['delete_user'];
-    if($del_id === (int)$_SERVER['user_id']){
+    if ($del_id === (int)$_SESSION['user_id']) {
         $error_msg = "You cannot delete your own account here.";
     } else{
         try{
@@ -66,6 +66,9 @@ $users = mysqli_query($conn, "SELECT * FROM Users ORDER BY id ASC");
         <?php if ($msg !== ''): ?>
             <div class="cart-alert"><?= htmlspecialchars($msg) ?></div>
             <?php endif; ?>
+        <?php if ($error_msg !== ''): ?>
+            <div class="error-alert">&#9888; <?= htmlspecialchars($error_msg) ?></div>
+        <?php endif; ?>
 
             <section class="admin-section">
                 <table class="admin-table">
@@ -95,7 +98,7 @@ $users = mysqli_query($conn, "SELECT * FROM Users ORDER BY id ASC");
                                 </td>
                                 <td>
                                     <?php if ((int) $u['id'] === (int)$_SESSION['user_id']): ?>
-                                        <span style="column-rule: var(--muted); font-size: 13px;">You</span>
+                                        <span style="color: var(--muted); font-size: 13px;">You</span>
                                     <?php else: ?>
                                         <a href="manage_users.php?delete_user=<?= $u['id'] ?>" class="btn-remove" onclick="return confirm('Delete user <?= htmlspecialchars($u['username']) ?>?')">Delete</a>
                                     <?php endif; ?>

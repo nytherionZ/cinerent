@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 11, 2026 at 03:19 PM
+-- Generation Time: Dec 11, 2026 at 03:48 PM
 -- Server version: 10.11.16-MariaDB
 -- PHP Version: 8.4.27
 
@@ -59,9 +59,9 @@ INSERT INTO `films` (`id`, `genreId`, `title`, `description`, `director`, `relea
 (17, 1, 'The Avenger', 'After Matt Hollis wife is attacked and his daughter is kidnapped, he recruits his ex-special forces buddy in a violent rescue mission.\r\n\r\n', 'Simon Philips', 2024, 5, 'assets/1795836377_avenger.jpeg', NULL),
 (18, 1, 'The Dark Knight', 'When a menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman, James Gordon and Harvey Dent must work together to put an end to the madness.\r\n\r\n', ' Christopher Nolan', 2008, 6, 'assets/1795836617_dark night.jpeg', NULL),
 (19, 5, 'Get Out', 'A young African-American visits his white girlfriend\'s parents for the weekend, where his simmering uneasiness about their reception of him eventually reaches a boiling point.', 'Jordan Peele', 2017, 5, 'assets/1795836712_get out.jpeg', NULL),
-(20, 3, 'The Grand Budapest Hotel', 'The owner of an aging high-class hotel regales a writer with tales of serving as a lobby boy under an exceptional concierge in the hotel\'s glory years.', ' Wes Anderson', 2014, 5, 'assets/1795836831_grand budapest.jpeg', NULL),
+(20, 3, 'The Grand Budapest Hotel', 'The owner of an aging high-class hotel regales a writer with tales of serving as a lobby boy under an exceptional concierge in the hotel\'s glory years.', ' Wes Anderson', 2014, 7, 'assets/1795836831_grand budapest.jpeg', NULL),
 (21, 5, 'Hereditary', 'A grieving family is haunted by tragic and disturbing occurrences.', 'Ari Aster', 2018, 8, 'assets/1795836909_hereditary.jpeg', NULL),
-(22, 7, 'Inception', '\r\nChristopher Nolan', ' Christopher Nolan', 2010, 0, 'assets/1795837277_inception.jpeg', NULL),
+(22, 7, 'Inception', 'A skilled thief who steals corporate secrets through dream-sharing technology is given the inverse task of planting an idea into the mind of a CEO, but his tragic past may doom the project and his team to disaster.', 'Christopher Nolan', 2010, 0, 'assets/1795837277_inception.jpeg', NULL),
 (23, 4, 'Interstellar', 'In a dystopian future where Earth has become near-uninhabitable, a team of astronauts embark on a mission to find a new home for humanity.', ' Christopher Nolan', 2014, 8, 'assets/1795841659_interstelar.jpeg', NULL),
 (24, 1, 'Mad Max: Fury Road', 'In a post-apocalyptic wasteland, a woman rebels against a tyrannical ruler in search for her homeland with the aid of a group of female prisoners, a psychotic worshipper and a drifter ', ' George Miller', 2015, 4, 'assets/1795841777_mad max.jpeg', NULL),
 (25, 6, 'The Notebook', 'An elderly man reads to a woman with dementia the story of two young lovers whose romance is threatened by the difference in their respective social classes.', 'Nick Cassavetes', 2004, 4, 'assets/1795841817_notebook.jpeg', NULL),
@@ -118,7 +118,9 @@ CREATE TABLE `rentaldetails` (
 INSERT INTO `rentaldetails` (`rentalId`, `filmId`) VALUES
 (21, 20),
 (22, 20),
-(23, 21);
+(23, 21),
+(24, 25),
+(25, 33);
 
 -- --------------------------------------------------------
 
@@ -159,11 +161,13 @@ INSERT INTO `rentals` (`id`, `userId`, `borrowDate`, `dueDate`, `returnDate`, `s
 (16, 11, '2026-11-20', '2026-11-27', '2026-11-20', 'Returned', '2026-11-20 01:22:56'),
 (17, 12, '2026-11-20', '2026-11-27', '2026-11-20', 'Returned', '2026-11-20 02:37:11'),
 (18, 11, '2026-11-28', '2026-12-05', '2026-11-28', 'Returned', '2026-11-28 02:58:01'),
-(19, 11, '2026-12-11', '2026-12-18', NULL, 'Active', '2026-12-11 09:32:15'),
-(20, 11, '2026-12-11', '2026-12-18', NULL, 'Active', '2026-12-11 09:40:17'),
-(21, 11, '2026-12-11', '2026-12-18', NULL, 'Active', '2026-12-11 09:40:41'),
-(22, 11, '2026-12-11', '2026-12-18', NULL, 'Active', '2026-12-11 09:40:52'),
-(23, 12, '2026-12-11', '2026-12-18', '2026-12-11', 'Returned', '2026-12-11 09:44:39');
+(19, 11, '2026-12-11', '2026-12-18', '2026-12-11', 'Returned', '2026-12-11 09:32:15'),
+(20, 11, '2026-12-11', '2026-12-18', '2026-12-11', 'Returned', '2026-12-11 09:40:17'),
+(21, 11, '2026-12-11', '2026-12-18', '2026-12-11', 'Returned', '2026-12-11 09:40:41'),
+(22, 11, '2026-12-11', '2026-12-18', '2026-12-11', 'Returned', '2026-12-11 09:40:52'),
+(23, 12, '2026-12-11', '2026-12-18', '2026-12-11', 'Returned', '2026-12-11 09:44:39'),
+(24, 11, '2026-12-11', '2026-12-18', '2026-12-11', 'Returned', '2026-12-11 14:30:46'),
+(25, 11, '2026-12-11', '2026-12-18', '2026-12-11', 'Returned', '2026-12-11 14:31:05');
 
 -- --------------------------------------------------------
 
@@ -261,7 +265,7 @@ ALTER TABLE `genre`
 -- AUTO_INCREMENT for table `rentals`
 --
 ALTER TABLE `rentals`
-  MODIFY `id` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+  MODIFY `id` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
 
 --
 -- AUTO_INCREMENT for table `users`
